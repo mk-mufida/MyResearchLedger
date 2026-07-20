@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mir'atul Khusna Mufida — Research Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.4.1/papaparse.min.js"></script>
+<style>
+  :root{
+    --navy:#202634;
+    --teal:#2C7A94;
+    --teal-dark:#215F74;
+    --orange:#E8743B;
+    --blue:#3E9BDB;
+    --sidebar-bg:#ECEDEF;
+    --page-bg:#FFFFFF;
+    --rule:#E1E3E6;
+    --text-gray:#5B6570;
+    --text-dark:#252B36;
+    --amber:#B5762A;
+    --amber-soft:#F3E4CB;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--page-bg);
+    color:var(--text-dark);
+    font-family:'Source Sans 3', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .topbar{
+    background:var(--navy);
+    color:#fff;
+    padding:30px 44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .topbar h1{
+    font-family:'Merriweather', serif;
+    font-size:26px;
+    font-weight:900;
+    margin:0 0 4px;
+  }
+
+  .topbar .role{
+    font-size:13.5px;
+    color:#B9C4CE;
+    letter-spacing:0.02em;
+  }
+
+  .topbar .idbox{
+    font-size:11.5px;
+    color:#8E9BA8;
+    text-align:right;
+  }
+  .topbar .idbox strong{color:#fff; display:block; font-size:13px; margin-top:2px;}
+
+  .layout{
+    display:flex;
+    align-items:flex-start;
+    max-width:1120px;
+    margin:0 auto;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    width:250px;
+    flex-shrink:0;
+    background:var(--sidebar-bg);
+    padding:36px 22px;
+    min-height:600px;
+  }
+
+  .avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin:0 auto 22px;
+    background:linear-gradient(135deg, var(--teal), var(--navy));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-family:'Merriweather', serif;
+    font-size:34px;
+    font-weight:900;
+    border:4px solid #fff;
+    box-shadow:0 0 0 1px var(--rule);
+  }
+
+  .pill{
+    background:var(--teal);
+    color:#fff;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-align:center;
+    padding:7px 10px;
+    border-radius:4px;
+    margin:22px 0 10px;
+  }
+
+  .sidebar-block:first-of-type .pill{margin-top:0;}
+
+  .sidebar p{
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--text-gray);
+    text-align:center;
+    margin:0 0 4px;
+  }
+
+  .personal-list{
+    font-size:12px;
+    line-height:1.7;
+    color:var(--text-gray);
+    text-align:center;
+  }
+  .personal-list strong{color:var(--text-dark);}
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+  }
+
+  .side-tag{
+    font-size:11px;
+    background:#fff;
+    border:1px solid var(--rule);
+    color:var(--text-dark);
+    padding:4px 9px;
+    border-radius:3px;
+  }
+
+  .metric-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--text-gray);
+    padding:4px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .metric-row:last-child{border-bottom:none;}
+  .metric-row strong{color:var(--text-dark); font-weight:700;}
+
+  .contact-row{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:11.5px;
+    color:var(--text-gray);
+  }
+
+  .contact-icon{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:var(--teal);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:12px;
+  }
+
+  /* ---------- MAIN CONTENT ---------- */
+  .content{
+    flex:1;
+    padding:36px 44px 60px;
+    min-width:0;
+  }
+
+  .section{margin-bottom:44px;}
+
+  .section h2{
+    font-family:'Merriweather', serif;
+    font-size:19px;
+    font-weight:900;
+    color:var(--navy);
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0 0 4px;
+  }
+
+  .section .rule{
+    border:none;
+    border-top:1px solid var(--rule);
+    margin:0 0 20px;
+  }
+
+  .section-sub{
+    font-size:12px;
+    color:var(--text-gray);
+    margin:-10px 0 18px;
+    line-height:1.5;
+  }
+
+  .last-updated{
+    font-size:11px;
+    color:var(--text-gray);
+    margin-bottom:6px;
+  }
+
+  /* bars */
+  .bar-group{margin-bottom:18px;}
+  .bar-group-title{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text-dark);
+    margin-bottom:8px;
+  }
+
+  .bar-line{
+    display:grid;
+    grid-template-columns:110px 1fr 42px;
+    align-items:center;
+    gap:12px;
+    margin-bottom:9px;
+  }
+
+  .bar-label{
+    background:#DEE1E5;
+    color:var(--text-dark);
+    font-size:11.5px;
+    font-weight:700;
+    text-align:center;
+    padding:6px 8px;
+    border-radius:3px;
+  }
+
+  .bar-track{
+    height:16px;
+    background:#F0F1F2;
+    border-radius:3px;
+    overflow:hidden;
+  }
+
+  .bar-fill{height:100%; border-radius:3px;}
+  .bar-fill.orange{background:var(--orange);}
+  .bar-fill.blue{background:var(--blue);}
+
+  .bar-val{
+    font-size:12px;
+    font-weight:700;
+    color:var(--text-dark);
+    text-align:right;
+  }
+
+  .bar-legend{
+    display:flex;
+    gap:20px;
+    font-size:11px;
+    color:var(--text-gray);
+    margin-bottom:14px;
+  }
+  .bar-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:9px; height:9px; border-radius:2px; display:inline-block;}
+  .dot.orange{background:var(--orange);}
+  .dot.blue{background:var(--blue);}
+
+  /* timeline entries */
+  .entry{
+    display:flex;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry:first-child{border-top:1px solid var(--rule);}
+
+  .entry-year{
+    width:56px;
+    flex-shrink:0;
+    font-weight:700;
+    color:var(--teal-dark);
+    font-size:14px;
+    padding-top:1px;
+  }
+
+  .entry-body{flex:1; min-width:0;}
+
+  .entry-title{
+    font-weight:700;
+    font-size:14.5px;
+    color:var(--text-dark);
+    margin-bottom:4px;
+    line-height:1.35;
+  }
+
+  .entry-meta{
+    font-size:11.5px;
+    color:var(--text-gray);
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin-bottom:5px;
+  }
+
+  .entry-meta .me{color:var(--teal-dark); font-weight:700;}
+
+  .entry-desc{
+    font-size:12.5px;
+    color:var(--text-gray);
+    line-height:1.5;
+  }
+
+  .entry-badge{
+    flex-shrink:0;
+    align-self:flex-start;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    padding:5px 10px;
+    border-radius:999px;
+    background:var(--amber-soft);
+    color:var(--amber);
+    border:1px solid var(--amber);
+    white-space:nowrap;
+  }
+
+  .empty-note{
+    padding:24px 0;
+    text-align:center;
+    color:var(--text-gray);
+    font-size:12.5px;
+  }
+
+  .export-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:10px;
+  }
+
+  .export-btn{
+    font-size:11.5px;
+    background:none;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:6px 12px;
+    color:var(--text-gray);
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .export-btn:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* update panel */
+  .update-panel{
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:22px;
+    background:#FAFBFB;
+  }
+
+  .update-panel h3{
+    font-family:'Merriweather', serif;
+    font-size:15px;
+    color:var(--navy);
+    margin:0 0 8px;
+  }
+
+  .update-panel p{
+    font-size:12px;
+    color:var(--text-gray);
+    line-height:1.6;
+    margin:0 0 12px;
+  }
+
+  .update-panel textarea{
+    width:100%;
+    min-height:110px;
+    font-family:'Source Sans 3', sans-serif;
+    font-size:12.5px;
+    padding:10px;
+    border:1px solid var(--rule);
+    border-radius:4px;
+    background:#fff;
+    color:var(--text-dark);
+    resize:vertical;
+  }
+
+  .update-actions{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    font-size:12px;
+    font-weight:600;
+    border-radius:4px;
+    padding:9px 16px;
+    cursor:pointer;
+    border:1px solid var(--teal);
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-dark);}
+  .btn-secondary{background:none; color:var(--text-gray); border-color:var(--rule);}
+  .btn-secondary:hover{border-color:var(--teal); color:var(--teal);}
+
+  .status-msg{
+    font-size:11.5px;
+    margin-top:10px;
+    min-height:15px;
+  }
+  .status-msg.ok{color:var(--teal-dark);}
+  .status-msg.err{color:#B4472F;}
+
+  @media (max-width:760px){
+    .layout{flex-direction:column;}
+    .sidebar{width:100%; min-height:auto;}
+    .content{padding:28px 22px 50px;}
+    .topbar{padding:24px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>Mir'atul Khusna Mufida</h1>
+    <div class="role">Lecturer &amp; Secretary of Department · Politeknik Negeri Batam</div>
+  </div>
+  <div class="idbox">SINTA ID<strong>5974967</strong></div>
+</div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="avatar">MKM</div>
+
+    <div class="sidebar-block">
+      <div class="pill">About me</div>
+      <p>AI researcher and lecturer specializing in intelligent transport systems, smart cities, and deep learning applications. Extensive international research collaborations across France, Canada, and Japan.</p>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="pill">Personal</div>
+      <div class="personal-list">
+        <div><strong>Mir'atul Khusna Mufida, Ph.D.</strong></div>
+        <div>Politeknik Negeri Batam</div>
+        <div>Batam, Indonesia</div>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="pill">Areas of Specialization</div>
+      <div class="tag-row">
+        <span class="side-tag">Deep Learning</span>
+        <span class="side-tag">Smart Parking</span>
+        <span class="side-tag">Computer Vision</span>
+        <span class="side-tag">IoT Systems</span>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="pill">Research Interests</div>
+      <div class="tag-row">
+        <span class="side-tag">Data Science</span>
+        <span class="side-tag">Machine Learning</span>
+        <span class="side-tag">Smart Cities</span>
+        <span class="side-tag">Human-Computer Interaction</span>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="pill">Research Metrics</div>
+      <div id="sidebarMetrics"></div>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-item"><span class="contact-icon">&#9993;</span> vda@polibatam.ac.id</div>
+      <div class="contact-item"><span class="contact-icon">&#9742;</span> +33 6 58 58 00 65</div>
+      <div class="contact-item"><span class="contact-icon">&#9679;</span> Batam, Indonesia</div>
+      <div class="contact-item"><span class="contact-icon">&#127760;</span> polibatam.ac.id</div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <div class="section">
+      <h2>SINTA &amp; Citation Metrics</h2>
+      <hr class="rule">
+      <div class="last-updated" id="lastUpdated"></div>
+      <div class="bar-legend">
+        <span><i class="dot orange"></i>Scopus</span>
+        <span><i class="dot blue"></i>Google Scholar</span>
+      </div>
+      <div id="barsBlock"></div>
+    </div>
+
+    <div class="section">
+      <h2>Publications</h2>
+      <hr class="rule">
+      <div class="section-sub">Compiled from public records (dblp, ResearchGate, ACM DL, PMC, Atlantis Press) — a starting list, not a full census. Use the update panel below to paste your complete BibTeX/CSV export.</div>
+      <div class="export-row">
+        <button class="export-btn" id="exportBtn">&#8595; export as CSV</button>
+      </div>
+      <div id="pubList"></div>
+    </div>
+
+    <div class="section">
+      <h2>In Progress &amp; Under Review</h2>
+      <hr class="rule">
+      <div class="section-sub">Your active submission pipeline — tracked here for reference, not pulled from SINTA/Scopus.</div>
+      <div id="trackerList"></div>
+    </div>
+
+    <div class="section">
+      <h2>Update Your Data</h2>
+      <hr class="rule">
+      <div class="update-panel">
+        <h3>Paste a fresh export</h3>
+        <p>
+          Accepts three formats, auto-detected: (1) a copy-pasted SINTA profile page (updates the score cells and metrics), (2) a BibTeX export from Scopus/Scholar/Mendeley (adds new publications), or (3) a CSV with columns <em>year, title, authors, venue</em> (adds new publications). New publications are added and de-duplicated by title — nothing is deleted automatically.
+        </p>
+        <textarea id="pasteInput" placeholder="Paste SINTA text, BibTeX, or CSV here…"></textarea>
+        <div class="update-actions">
+          <button class="btn btn-primary" id="updateBtn">Update from pasted data</button>
+          <button class="btn btn-secondary" id="resetBtn">Reset to defaults</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'fida-research-ledger-v2';
+
+const SEED = {
+  scores: {
+    overall: 780, overall3yr: 367, affil: 780, affil3yr: 367,
+    scopusArticle: 21, scopusCitation: 47, scopusCited: 14, scopusI10: 0, scopusG: 3, scopusH: 4,
+    gscholarArticle: 43, gscholarCitation: 167, gscholarCited: 28, gscholarI10: 7, gscholarG: 2, gscholarH: 8,
+    wosArticle: 0, wosCitation: 0, wosCited: 0
+  },
+  publications: [
+    {
+      year: 2025,
+      title: "Usability Evaluation of Workforce Planning System Using the System Usability Scale (SUS)",
+      authors: ["Mufida, M.K.", "Santiputri, M.", "Sartikha", "Failasuf, B.", "Muchlis, F.", "Sembiring, E.B."],
+      venue: "pp. 264–280"
+    },
+    {
+      year: 2025,
+      title: "Circular Economy Practices for Data Management",
+      authors: ["Mufida, M.K.", "Snoun, A.", "Sarkis, J.", "Ait El-Cadi, A.", "Delot, T.", "Trépanier, M."],
+      venue: "Engineering Proceedings 97(1), 34"
+    },
+    {
+      year: 2025,
+      title: "AI-Driven Innovations in Waste Management: Catalyzing the Circular Economy",
+      authors: ["Snoun, A.", "Mufida, M.K.", "Ait El Cadi, A.", "Delot, T."],
+      venue: "Conference paper"
+    },
+    {
+      year: 2024,
+      title: "Context-Aware Parking Occupancy Forecasting in Urban Environment for Sustainable Smart Parking System",
+      authors: ["Mufida, M.K.", "Snoun, A.", "Ait El Cadi, A.", "Delot, T.", "Trépanier, M.", "Nelmiawati", "Triwinarko, A.", "Kushardianto, N.C.", "Anurogo, W.", "Lubis, Z.", "Riyadi, A."],
+      venue: "Proc. 7th Int'l Conf. on Applied Engineering (ICAE 2024), pp. 107–125"
+    },
+    {
+      year: 2023,
+      title: "Spatiotemporal Clustering of Parking Lots at the City Level for Efficiently Sharing Occupancy Forecasting Models",
+      authors: ["Mufida, M.K.", "Ait El Cadi, A.", "Delot, T.", "Zekri, D.", "Trépanier, M."],
+      venue: "Sensors (Basel)"
+    },
+    {
+      year: 2021,
+      title: "Towards a Continuous Forecasting Mechanism of Parking Occupancy in Urban Environments",
+      authors: ["Mufida, M.K.", "Ait El Cadi, A.", "Delot, T.", "Trépanier, M."],
+      venue: "IDEAS '21 — 25th Int'l Database Engineering & Applications Symposium"
+    },
+    {
+      year: 2016,
+      title: "Mastering Model Driven Engineering Complexity by Interactive Visualization",
+      authors: ["Mufida, M.K.", "Dupuy-Chessa, S.", "Calvary, G."],
+      venue: "Technique et Science Informatiques 35(2), 175–202"
+    },
+    {
+      year: 2015,
+      title: "MoVi: Models Visualization for Mastering Complexity in Model Driven Engineering",
+      authors: ["Mufida, M.K.", "Calvary, G.", "Dupuy-Chessa, S.", "Laurillau, Y."],
+      venue: "BCS HCI 2015, pp. 281–282"
+    }
+  ]
+};
+
+const TRACKER = [
+  {
+    title: "Artificial Intelligence and Big Data in a Blockchain Technology Environment",
+    meta: "Book chapter · Edward Elgar handbook, ed. Prof. Joseph Sarkis · with Ahmed Snoun, Youssef Sellami",
+    status: "In progress"
+  },
+  {
+    title: "City-level smart parking management",
+    meta: "Journal article · targeting IEEE Engineering Management Review · with Prof. Joseph Sarkis",
+    status: "Revision submitted"
+  },
+  {
+    title: "Circular economy applied to urban parking management",
+    meta: "Book chapter · Springer · with UPHF & Polibatam colleagues",
+    status: "Addressing reviews"
+  }
+];
+
+let state = null;
+
+async function loadState(){
+  try{
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      state = JSON.parse(raw);
+      return;
+    }
+  }catch(e){ /* storage unavailable or empty */ }
+  state = JSON.parse(JSON.stringify(SEED));
+  state.lastUpdated = null;
+}
+
+async function saveState(){
+  try{
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.error('Storage save failed', e);
+  }
+}
+
+function fmtDate(iso){
+  if(!iso) return 'Showing default data · not yet updated';
+  const d = new Date(iso);
+  return 'Last updated ' + d.toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'}) + ' at ' + d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str == null ? '' : String(str);
+  return d.innerHTML;
+}
+
+function renderSidebarMetrics(){
+  const s = state.scores;
+  const rows = [
+    ['SINTA Score', s.overall],
+    ['SINTA 3Yr', s.overall3yr],
+    ['Scopus H-index', s.scopusH],
+    ['Scholar H-index', s.gscholarH],
+  ];
+  document.getElementById('sidebarMetrics').innerHTML = rows.map(r => `
+    <div class="metric-row"><span>${r[0]}</span><strong>${escapeHtml(r[1])}</strong></div>
+  `).join('');
+}
+
+function renderBars(){
+  const s = state.scores;
+  const rows = [
+    ['Article', s.scopusArticle, s.gscholarArticle],
+    ['Citation', s.scopusCitation, s.gscholarCitation],
+    ['Cited Doc.', s.scopusCited, s.gscholarCited],
+    ['H-Index', s.scopusH, s.gscholarH],
+  ];
+  const maxVal = Math.max(...rows.flatMap(r => [r[1]||0, r[2]||0]), 1);
+  document.getElementById('barsBlock').innerHTML = rows.map(r => `
+    <div class="bar-line">
+      <div class="bar-label">${r[0]}</div>
+      <div class="bar-track"><div class="bar-fill orange" style="width:${Math.max(4,(r[1]||0)/maxVal*100)}%"></div></div>
+      <div class="bar-val">${r[1]}</div>
+    </div>
+    <div class="bar-line">
+      <div class="bar-label">&nbsp;</div>
+      <div class="bar-track"><div class="bar-fill blue" style="width:${Math.max(4,(r[2]||0)/maxVal*100)}%"></div></div>
+      <div class="bar-val">${r[2]}</div>
+    </div>
+  `).join('');
+}
+
+function renderAuthorsMeta(authors, venue){
+  const authorsHtml = authors.map(a => {
+    const isHer = /mufida/i.test(a);
+    return isHer ? `<span class="me">${escapeHtml(a)}</span>` : escapeHtml(a);
+  }).join(', ');
+  return authorsHtml + (venue ? ' · ' + escapeHtml(venue) : '');
+}
+
+function renderPubs(){
+  const list = [...state.publications].sort((a,b) => (b.year||0) - (a.year||0));
+  const el = document.getElementById('pubList');
+  if(list.length === 0){
+    el.innerHTML = '<div class="empty-note">No publications yet — paste a BibTeX or CSV export below to populate this list.</div>';
+    return;
+  }
+  el.innerHTML = list.map(p => `
+    <div class="entry">
+      <div class="entry-year">${p.year || '—'}</div>
+      <div class="entry-body">
+        <div class="entry-title">${escapeHtml(p.title)}</div>
+        <div class="entry-meta">${renderAuthorsMeta(p.authors, p.venue)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTracker(){
+  document.getElementById('trackerList').innerHTML = TRACKER.map(t => `
+    <div class="entry">
+      <div class="entry-body">
+        <div class="entry-title">${escapeHtml(t.title)}</div>
+        <div class="entry-desc">${escapeHtml(t.meta)}</div>
+      </div>
+      <div class="entry-badge">${escapeHtml(t.status)}</div>
+    </div>
+  `).join('');
+}
+
+function renderAll(){
+  document.getElementById('lastUpdated').textContent = fmtDate(state.lastUpdated);
+  renderSidebarMetrics();
+  renderBars();
+  renderPubs();
+  renderTracker();
+}
+
+function normalizeTitle(t){
+  return (t||'').toLowerCase().replace(/[^a-z0-9]/g,'').trim();
+}
+
+function parseBibtex(text){
+  const entries = [];
+  const re = /@(\w+)\s*\{([^,]+),([\s\S]*?)\n\}/g;
+  let m;
+  while((m = re.exec(text)) !== null){
+    const body = m[3];
+    const fields = {};
+    const fieldRe = /(\w+)\s*=\s*[{"]([^}"]*)[}"]/g;
+    let fm;
+    while((fm = fieldRe.exec(body)) !== null){
+      fields[fm[1].toLowerCase()] = fm[2].trim();
+    }
+    const title = fields.title || '';
+    if(!title) continue;
+    const authors = (fields.author || '').split(' and ').map(a => {
+      a = a.trim();
+      const parts = a.split(',');
+      return parts.length > 1 ? `${parts[0].trim()}, ${parts[1].trim()[0]||''}.` : a;
+    }).filter(Boolean);
+    entries.push({
+      year: fields.year ? parseInt(fields.year) : null,
+      title: title,
+      authors: authors.length ? authors : ['Unknown'],
+      venue: fields.journal || fields.booktitle || fields.publisher || ''
+    });
+  }
+  return entries;
+}
+
+function parseCsvPubs(text){
+  const parsed = Papa.parse(text.trim(), {header:true, skipEmptyLines:true});
+  if(!parsed.data || !parsed.data.length) return [];
+  const rows = parsed.data;
+  const keys = Object.keys(rows[0]).reduce((acc,k) => { acc[k.toLowerCase().trim()] = k; return acc; }, {});
+  const yearKey = keys.year || keys.years;
+  const titleKey = keys.title;
+  const authorKey = keys.authors || keys.author;
+  const venueKey = keys.venue || keys.journal || keys.source;
+  if(!titleKey) return [];
+  return rows.filter(r => r[titleKey]).map(r => ({
+    year: yearKey && r[yearKey] ? parseInt(r[yearKey]) : null,
+    title: r[titleKey].trim(),
+    authors: authorKey && r[authorKey] ? r[authorKey].split(/;|,(?=\s*[A-Z])/).map(a=>a.trim()).filter(Boolean) : ['Unknown'],
+    venue: venueKey ? (r[venueKey]||'').trim() : ''
+  }));
+}
+
+function extractNumberNear(text, labels){
+  for(const label of labels){
+    const escLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let re = new RegExp('([0-9]+(?:\\.[0-9]+)?)[^0-9A-Za-z]{0,10}' + escLabel, 'i');
+    let m = text.match(re);
+    if(m) return parseFloat(m[1]);
+    re = new RegExp(escLabel + '[^0-9]{0,40}([0-9]+(?:\\.[0-9]+)?)', 'i');
+    m = text.match(re);
+    if(m) return parseFloat(m[1]);
+  }
+  return null;
+}
+
+function parseSintaText(text){
+  const updates = {};
+  const map = {
+    overall: ['SINTA Score Overall', 'Overall Score'],
+    overall3yr: ['SINTA Score 3Yr', '3 Years Score'],
+    affil: ['Affil Score'],
+    affil3yr: ['Affil Score 3Yr', '3 Years Affiliation'],
+  };
+  for(const key in map){
+    const v = extractNumberNear(text, map[key]);
+    if(v !== null) updates[key] = v;
+  }
+  return updates;
+}
+
+function mergePublications(newPubs){
+  const existingKeys = new Set(state.publications.map(p => normalizeTitle(p.title)));
+  let added = 0;
+  newPubs.forEach(p => {
+    const key = normalizeTitle(p.title);
+    if(key && !existingKeys.has(key)){
+      state.publications.push(p);
+      existingKeys.add(key);
+      added++;
+    }
+  });
+  return added;
+}
+
+async function handleUpdate(){
+  const text = document.getElementById('pasteInput').value.trim();
+  const statusEl = document.getElementById('statusMsg');
+  if(!text){
+    statusEl.textContent = 'Paste something first — SINTA text, BibTeX, or CSV.';
+    statusEl.className = 'status-msg err';
+    return;
+  }
+
+  let addedPubs = 0;
+  let scoreUpdates = {};
+  let handled = false;
+
+  if(/@\w+\s*\{/.test(text)){
+    const entries = parseBibtex(text);
+    if(entries.length){
+      addedPubs = mergePublications(entries);
+      handled = true;
+    }
+  } else if(text.split('\n')[0].toLowerCase().includes('title')){
+    const entries = parseCsvPubs(text);
+    if(entries.length){
+      addedPubs = mergePublications(entries);
+      handled = true;
+    }
+  }
+
+  if(/SINTA|Score/i.test(text)){
+    scoreUpdates = parseSintaText(text);
+    if(Object.keys(scoreUpdates).length){
+      Object.assign(state.scores, scoreUpdates);
+      handled = true;
+    }
+  }
+
+  if(!handled){
+    statusEl.textContent = "Couldn't recognize that format — check it's SINTA text, BibTeX (@article{...}), or CSV with a 'title' column.";
+    statusEl.className = 'status-msg err';
+    return;
+  }
+
+  state.lastUpdated = new Date().toISOString();
+  await saveState();
+  renderAll();
+  document.getElementById('pasteInput').value = '';
+
+  const parts = [];
+  if(addedPubs) parts.push(`${addedPubs} new publication${addedPubs===1?'':'s'} added`);
+  if(Object.keys(scoreUpdates).length) parts.push(`${Object.keys(scoreUpdates).length} score field${Object.keys(scoreUpdates).length===1?'':'s'} updated`);
+  statusEl.textContent = parts.length ? parts.join(' · ') : 'Parsed, but nothing new to add.';
+  statusEl.className = 'status-msg ok';
+}
+
+async function handleReset(){
+  state = JSON.parse(JSON.stringify(SEED));
+  state.lastUpdated = null;
+  await saveState();
+  renderAll();
+  const statusEl = document.getElementById('statusMsg');
+  statusEl.textContent = 'Reset to default dataset.';
+  statusEl.className = 'status-msg ok';
+}
+
+function exportCsv(){
+  const rows = [['Year','Title','Authors','Venue']];
+  [...state.publications].sort((a,b)=>(b.year||0)-(a.year||0)).forEach(p => {
+    rows.push([p.year||'', p.title, p.authors.join('; '), p.venue||'']);
+  });
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mufida-publications.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+(async function init(){
+  await loadState();
+  renderAll();
+  document.getElementById('updateBtn').addEventListener('click', handleUpdate);
+  document.getElementById('resetBtn').addEventListener('click', handleReset);
+  document.getElementById('exportBtn').addEventListener('click', exportCsv);
+})();
+</script>
+</body>
+</html>
